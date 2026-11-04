@@ -1,0 +1,62 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Logowanie";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-7 col-lg-5">
+        <div class="sdv-panel p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="sdv-auth-crest mb-2">🎟️</div>
+                <h1 class="pixel-font display-5 text-warning mb-1 sdv-text-shadow">Wejście do Kina</h1>
+                <p class="text-light opacity-75 small mb-0">
+                    Zaloguj się, aby zapisywać wyniki Daily i historię pojedynków
+                </p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="sdv-validation-box mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="UsernameOrEmail" class="form-label pixel-font fs-5 text-warning"></label>
+                    <input asp-for="UsernameOrEmail" class="form-control sdv-input" placeholder="np. admin lub gracz@Filmdle.pl" />
+                    <span asp-validation-for="UsernameOrEmail" class="text-danger small d-block mt-1"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label pixel-font fs-5 text-warning"></label>
+                    <input asp-for="Password" class="form-control sdv-input" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input sdv-checkbox" />
+                    <label asp-for="RememberMe" class="form-check-label text-light small"></label>
+                </div>
+
+                <button type="submit" class="sdv-btn sdv-btn-gold w-100 mb-3">
+                    🔑 Zaloguj się do Filmdle
+                </button>
+            </form>
+
+            <div class="sdv-wood-inset p-3 mt-3 small text-light">
+                <div class="pixel-font text-warning fs-5 mb-1">📋 KONTA TESTOWE (SEED):</div>
+                <div>👑 <strong>Admin:</strong> <code>admin</code> / <code>Admin123!</code></div>
+                <div>🎮 <strong>Gracz:</strong> <code>gracz</code> / <code>User123!</code></div>
+            </div>
+
+            <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <span class="text-secondary small">Nie masz jeszcze karty kinomana?</span>
+                <a asp-controller="Account" asp-action="Register" class="text-warning fw-bold text-decoration-none ms-1">
+                    Zarejestruj się tutaj
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

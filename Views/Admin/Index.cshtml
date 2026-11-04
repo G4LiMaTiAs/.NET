@@ -1,0 +1,93 @@
+@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Panel Administratora";
+}
+
+<div class="sdv-panel p-4 p-lg-5 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="sdv-badge sdv-badge-crimson mb-2">AUTORYZACJA: [Authorize(Roles = "Admin")]</span>
+            <h1 class="pixel-font display-5 text-warning m-0 sdv-text-shadow">
+                👑 Gabinet Projekcyjny Administratora
+            </h1>
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="sdv-btn sdv-btn-wood">
+            ⬅ Powrót do Dashboardu
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="sdv-wood-inset p-3 text-center">
+                <div class="pixel-font fs-4 text-warning">UŻYTKOWNICY</div>
+                <div class="display-6 fw-bold text-light">@ViewBag.UsersCount</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="sdv-wood-inset p-3 text-center">
+                <div class="pixel-font fs-4 text-warning">FILMY (1:N / N:M)</div>
+                <div class="display-6 fw-bold text-light">@ViewBag.MoviesCount</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="sdv-wood-inset p-3 text-center">
+                <div class="pixel-font fs-4 text-warning">AKTORZY (N:M)</div>
+                <div class="display-6 fw-bold text-light">@ViewBag.ActorsCount</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="sdv-wood-inset p-3 text-center">
+                <div class="pixel-font fs-4 text-warning">CYTATY (1:N)</div>
+                <div class="display-6 fw-bold text-light">@ViewBag.QuotesCount</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="pixel-font fs-2 text-warning mb-3">📚 Zaseedowane Filmy i Relacje w Bazie SQLite</h2>
+
+    <div class="table-responsive sdv-wood-inset p-3">
+        <table class="table table-dark table-hover align-middle mb-0">
+            <thead>
+                <tr class="pixel-font fs-5 text-warning">
+                    <th>ID</th>
+                    <th>Tytuł (Rok)</th>
+                    <th>Reżyser / Studio</th>
+                    <th>Obsada (Relacja N:M MovieActor)</th>
+                    <th>Cytaty (Relacja 1:N Quote)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var movie in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-warning">#@movie.Id</td>
+                        <td>
+                            <div class="fw-bold">@movie.Title (@movie.Year)</div>
+                            <div class="small text-secondary">@movie.Genre • @movie.Country</div>
+                        </td>
+                        <td>
+                            <div>@movie.Director</div>
+                            <div class="small text-info">@movie.Studio</div>
+                        </td>
+                        <td>
+                            @foreach (var ma in movie.MovieActors)
+                            {
+                                <span class="sdv-mini-tag d-inline-block mb-1">
+                                    🎭 @ma.Actor.FullName <em>(@ma.CharacterName)</em>
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var q in movie.Quotes)
+                            {
+                                <div class="small text-light fst-italic">
+                                    "@q.QuoteText" — <strong class="text-warning">@q.CorrectCharacter</strong>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+bin/ 
+obj/ 
+apphost.exe 
+*.user 
+*.suo 
+.vs/ 
+.vscode/ 
+.DS_Store 
+*.db 
+*.db-shm 
+*.db-wal

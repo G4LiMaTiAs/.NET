@@ -1,0 +1,234 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Ekran Główny";
+}
+
+<!-- HERO BANNER W KLIMACIE STARDEW VALLEY NIGHT CINEMA -->
+<section class="sdv-panel sdv-hero-banner mb-5 p-4 p-lg-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <div class="d-inline-flex align-items-center gap-2 sdv-date-ribbon mb-3">
+                <span>🗓️ SEZON JESIENNY • @Model.ChallengeDate.ToString("dd.MM.yyyy")</span>
+                <span class="sdv-dot">•</span>
+                <span class="text-warning">NOWE DAILY AKTYWNE</span>
+            </div>
+
+            <h1 class="pixel-font display-4 text-warning mb-2 sdv-text-shadow">
+                Witaj w Nocnym Kinie, @Model.WelcomeName!
+            </h1>
+
+            <p class="lead text-light mb-4 opacity-90">
+                Latarnie w Dolinie już płoną, a projektor 35mm został nakręcony. Sprawdź swoją wiedzę filmową w trzech codziennych wyzwaniach lub rzuć rękawicę innemu graczowi w pojedynku 1v1!
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+                <div class="sdv-stat-chip">
+                    <span class="pixel-font text-warning">⭐ STATUS DAILY:</span>
+                    <span class="fw-bold ms-1">@Model.DailyStatusText</span>
+                </div>
+                <div class="sdv-stat-chip">
+                    <span class="pixel-font text-info">🎞️ BAZA ORM:</span>
+                    <span class="ms-1">@Model.SeededMoviesCount filmy • @Model.SeededActorsCount aktorów • @Model.SeededQuotesCount cytaty</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 text-center">
+            <div class="sdv-ticket-booth p-3">
+                <div class="pixel-font fs-4 text-warning mb-1">🎟️ KASA BILETOWA</div>
+                <p class="small text-light mb-3">
+                    Codzienne zagadki resetują się o północy czasu lokalnego.
+                </p>
+                <div class="d-grid gap-2">
+                    <a href="#games-grid" class="sdv-btn sdv-btn-gold">
+                        ▶ ODBIERZ WYZWANIA DAILY
+                    </a>
+                    <a href="#duel-arena" class="sdv-btn sdv-btn-wood">
+                        ⚔️ PRZEJDŹ DO ARENY 1V1
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SIATKA 3 KAFELKÓW MINIGIEREK -->
+<section id="games-grid" class="mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+        <div>
+            <span class="pixel-font text-warning fs-5">TABLICA OGŁOSZEŃ PRZY KINIE</span>
+            <h2 class="pixel-font display-6 text-light m-0 sdv-text-shadow">Codzienne Minigierki Filmowe</h2>
+        </div>
+        <span class="sdv-badge sdv-badge-gold">3 WYZWANIA GOTOWE DO GRY</span>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var game in Model.Minigames)
+        {
+            <div class="col-md-4">
+                <div class="sdv-panel sdv-game-card @game.AccentClass h-100 d-flex flex-column justify-content-between p-4">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="sdv-game-icon">@game.IconHtml</div>
+                            <span class="sdv-badge sdv-badge-emerald">
+                                ✔ @game.BadgeText
+                            </span>
+                        </div>
+
+                        <h3 class="pixel-font fs-2 text-warning mb-1">@game.Title</h3>
+                        <div class="small text-info fw-bold mb-3">@game.Subtitle</div>
+                        <p class="text-light opacity-90 mb-4">
+                            @game.Description
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-top border-secondary border-opacity-25">
+                        <button type="button"
+                                class="sdv-btn sdv-btn-gold w-100"
+                                data-bs-toggle="modal"
+                                data-bs-target="#dailyGameModal"
+                                data-game-title="@game.Title">
+                            🎮 Zagraj w Daily
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- SEKCJA DUELOWA 1v1 -->
+<section id="duel-arena" class="sdv-panel sdv-duel-banner p-4 p-lg-5 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <div class="d-inline-block sdv-badge sdv-badge-crimson mb-2">
+                ⚡ REAL-TIME MULTIPLAYER ARENA
+            </div>
+            <h2 class="pixel-font display-6 text-warning mb-2 sdv-text-shadow">
+                Pojedynki na żywo 1v1
+            </h2>
+            <p class="text-light mb-3">
+                Załóż prywatny pokój w Saloonie Pod Gwiezdnym Kroplem lub wpisz 4-znakowy kod od znajomego. Kto pierwszy odgadnie film i aktora, zgarnia puchar Doliny!
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="sdv-mini-tag">🏆 Ranking ELO</span>
+                <span class="sdv-mini-tag">⏱️ Błyskawiczne rundy</span>
+                <span class="sdv-mini-tag">📡 SignalR WebSockets</span>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="sdv-wood-inset p-4">
+                <div class="row g-3 align-items-end">
+                    <div class="col-sm-5">
+                        <label class="pixel-font text-warning fs-5 d-block mb-1">NOWY STÓŁ GRY</label>
+                        <button type="button"
+                                class="sdv-btn sdv-btn-crimson w-100"
+                                data-bs-toggle="modal"
+                                data-bs-target="#duelStageModal"
+                                data-duel-action="Stwórz nowy pokój 1v1">
+                            ➕ Stwórz nowy pokój
+                        </button>
+                    </div>
+
+                    <div class="col-sm-7">
+                        <form id="joinRoomForm" onsubmit="openJoinRoomModal(event)">
+                            <label for="roomCodeInput" class="pixel-font text-warning fs-5 d-block mb-1">
+                                KOD POKOJU (4 ZNAKI)
+                            </label>
+                            <div class="input-group">
+                                <input type="text"
+                                       id="roomCodeInput"
+                                       maxlength="4"
+                                       placeholder="NP. K7X9"
+                                       class="form-control sdv-input text-uppercase text-center fw-bold"
+                                       required />
+                                <button type="submit" class="sdv-btn sdv-btn-gold">
+                                    🚪 Dołącz do pokoju
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL: ZAŚLEPKA MINIGIEREK DAILY (ETAP 2/3) -->
+<div class="modal fade" id="dailyGameModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content sdv-panel p-3">
+            <div class="modal-header border-secondary border-opacity-25">
+                <h5 class="modal-title pixel-font fs-3 text-warning" id="dailyGameModalTitle">🎬 Wyzwanie Daily</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light">
+                <p class="mb-2">
+                    Wybrano tryb: <strong class="text-warning" id="selectedGameName">Filmdle</strong>.
+                </p>
+                <p class="mb-0 small opacity-90">
+                    Szkielet bazy danych, encje filmów, aktorów i cytatów oraz autoryzacja są już w pełni spięte (Etap 1). Silnik rozgrywki Daily zostanie odblokowany w kolejnym etapie harmonogramu!
+                </p>
+            </div>
+            <div class="modal-footer border-secondary border-opacity-25">
+                <button type="button" class="sdv-btn sdv-btn-gold sdv-btn-sm" data-bs-dismiss="modal">Zrozumiano!</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: ZAŚLEPKA ARENY 1V1 (ETAP 4) -->
+<div class="modal fade" id="duelStageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content sdv-panel p-3">
+            <div class="modal-header border-secondary border-opacity-25">
+                <h5 class="modal-title pixel-font fs-3 text-warning">⚔️ Arena Pojedynków 1v1 (Etap 4)</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light">
+                <p id="duelModalMessage" class="mb-2 fw-bold text-warning"></p>
+                <p class="mb-0">
+                    Moduł pokojów czasu rzeczywistego oparty o <strong>ASP.NET Core SignalR</strong> oraz synchronizację stanu pojedynku 1v1 jest zaplanowany na <strong>Etap 4</strong> projektu studenckiego.
+                </p>
+            </div>
+            <div class="modal-footer border-secondary border-opacity-25">
+                <button type="button" class="sdv-btn sdv-btn-wood sdv-btn-sm" data-bs-dismiss="modal">Zamknij okno</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const dailyModal = document.getElementById('dailyGameModal');
+        if (dailyModal) {
+            dailyModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const title = button.getAttribute('data-game-title') || 'Minigierka';
+                document.getElementById('selectedGameName').textContent = title;
+            });
+        }
+
+        const duelModalEl = document.getElementById('duelStageModal');
+        if (duelModalEl) {
+            duelModalEl.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                if (button) {
+                    const action = button.getAttribute('data-duel-action') || 'Pojedynek 1v1';
+                    document.getElementById('duelModalMessage').textContent = 'Akcja: ' + action;
+                }
+            });
+        }
+
+        function openJoinRoomModal(e) {
+            e.preventDefault();
+            const codeInput = document.getElementById('roomCodeInput');
+            const code = (codeInput.value || '').toUpperCase();
+            document.getElementById('duelModalMessage').textContent =
+                'Próba dołączenia do pokoju o kodzie: [' + code + ']';
+            const modal = new bootstrap.Modal(document.getElementById('duelStageModal'));
+            modal.show();
+        }
+    </script>
+}

@@ -1,0 +1,372 @@
+:root {
+    --sdv-night-top: #0b0e1f;
+    --sdv-night-mid: #151730;
+    --sdv-night-bot: #121212;
+    --sdv-panel-bg: #1d192b;
+    --sdv-panel-inset: #13101d;
+    --sdv-wood-outer: #592d10;
+    --sdv-wood-mid: #c87d3b;
+    --sdv-wood-inner: #3c1e0a;
+    --sdv-gold: #f5c518;
+    --sdv-gold-bright: #ffe066;
+    --sdv-crimson: #e50914;
+    --sdv-amethyst: #9b5de5;
+    --sdv-emerald: #2ec4b6;
+    --sdv-text-cream: #fff5d6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.sdv-night-sky {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--sdv-night-top) 0%, var(--sdv-night-mid) 55%, var(--sdv-night-bot) 100%);
+    color: var(--sdv-text-cream);
+    font-family: 'Quicksand', sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+main {
+    flex: 1;
+}
+
+/* Subtelne pikselowe gwiazdy w tle jak na nocnym ekranie Stardew Valley */
+.starfield-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(2px 2px at 40px 60px, #fff8d6, transparent),
+        radial-gradient(2px 2px at 180px 140px, #f5c518, transparent),
+        radial-gradient(2px 2px at 340px 80px, #ffffff, transparent),
+        radial-gradient(3px 3px at 520px 200px, #ffe066, transparent),
+        radial-gradient(2px 2px at 760px 110px, #ffffff, transparent),
+        radial-gradient(2px 2px at 920px 250px, #f5c518, transparent);
+    background-size: 980px 340px;
+    opacity: 0.45;
+}
+
+.pixel-font {
+    font-family: 'VT323', monospace;
+    letter-spacing: 0.5px;
+}
+
+.sdv-text-shadow {
+    text-shadow: 3px 3px 0px #09060e;
+}
+
+/* GÓRNY NAVBAR W DREWNIANEJ RAMIE */
+.sdv-navbar-wrapper {
+    background: rgba(22, 17, 34, 0.96);
+    border-bottom: 4px solid var(--sdv-wood-mid);
+    box-shadow: 0 4px 0 var(--sdv-wood-outer), 0 10px 24px rgba(0, 0, 0, 0.75);
+}
+
+.sdv-logo {
+    font-family: 'VT323', monospace;
+    font-size: 2.1rem;
+    color: var(--sdv-gold) !important;
+    text-shadow: 2px 2px 0 #3a1904;
+    text-decoration: none;
+}
+
+.sdv-edition-tag {
+    font-size: 0.95rem;
+    background: var(--sdv-wood-outer);
+    color: var(--sdv-gold-bright);
+    border: 2px solid var(--sdv-wood-mid);
+    padding: 1px 8px;
+}
+
+.sdv-nav-link {
+    font-family: 'VT323', monospace;
+    font-size: 1.35rem;
+    color: var(--sdv-text-cream) !important;
+    padding: 4px 12px !important;
+    border: 2px solid transparent;
+    transition: all 0.12s ease-in-out;
+}
+
+.sdv-nav-link:hover {
+    color: var(--sdv-gold) !important;
+    background: rgba(245, 197, 24, 0.12);
+    border-color: var(--sdv-wood-mid);
+    transform: translateY(-1px);
+}
+
+.sdv-admin-link {
+    color: #ff99a0 !important;
+    border: 2px dashed rgba(229, 9, 20, 0.6);
+    background: rgba(229, 9, 20, 0.12);
+}
+
+/* GŁÓWNE PANELE I KARTY W STYLU RAMEK DIALOGOWYCH STARDEW VALLEY */
+.sdv-panel {
+    position: relative;
+    background: var(--sdv-panel-bg);
+    border: 4px solid var(--sdv-wood-outer);
+    box-shadow:
+        inset 0 0 0 4px var(--sdv-wood-mid),
+        inset 0 0 0 7px var(--sdv-wood-inner),
+        0 10px 0 rgba(0, 0, 0, 0.55),
+        0 14px 28px rgba(0, 0, 0, 0.7);
+    border-radius: 4px;
+}
+
+/* Narożne pikselowe nity na kartach */
+.sdv-panel::before,
+.sdv-panel::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--sdv-gold);
+    border: 2px solid var(--sdv-wood-inner);
+    top: 8px;
+    z-index: 2;
+}
+
+.sdv-panel::before {
+    left: 8px;
+}
+
+.sdv-panel::after {
+    right: 8px;
+}
+
+.sdv-wood-inset {
+    background: var(--sdv-panel-inset);
+    border: 3px solid var(--sdv-wood-mid);
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* KAFELKI MINIGIEREK */
+.sdv-game-card {
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sdv-game-card:hover {
+    transform: translateY(-6px);
+}
+
+.sdv-game-card.tile-gold:hover {
+    box-shadow:
+        inset 0 0 0 4px var(--sdv-gold),
+        inset 0 0 0 7px var(--sdv-wood-inner),
+        0 14px 28px rgba(245, 197, 24, 0.25);
+}
+
+.sdv-game-card.tile-amethyst:hover {
+    box-shadow:
+        inset 0 0 0 4px var(--sdv-amethyst),
+        inset 0 0 0 7px var(--sdv-wood-inner),
+        0 14px 28px rgba(155, 93, 229, 0.28);
+}
+
+.sdv-game-card.tile-crimson:hover {
+    box-shadow:
+        inset 0 0 0 4px var(--sdv-crimson),
+        inset 0 0 0 7px var(--sdv-wood-inner),
+        0 14px 28px rgba(229, 9, 20, 0.28);
+}
+
+.sdv-game-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    background: var(--sdv-panel-inset);
+    border: 3px solid var(--sdv-wood-mid);
+    box-shadow: 0 4px 0 #000;
+}
+
+/* PRZYCISKI 3D W STYLU PIXEL-RPG */
+.sdv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: 'VT323', monospace;
+    font-size: 1.35rem;
+    padding: 8px 18px;
+    text-decoration: none;
+    cursor: pointer;
+    border-width: 3px;
+    border-style: solid;
+    transition: transform 0.08s ease, filter 0.12s ease;
+    user-select: none;
+}
+
+.sdv-btn-sm {
+    font-size: 1.15rem;
+    padding: 4px 12px;
+}
+
+.sdv-btn-gold {
+    background: linear-gradient(180deg, #ffd43b 0%, #dca000 100%);
+    color: #2b1402 !important;
+    border-color: #fff3b0 #784a00 #573500 #fff3b0;
+    box-shadow: 0 4px 0 #2b1402;
+    font-weight: 700;
+}
+
+.sdv-btn-wood {
+    background: linear-gradient(180deg, #8e4c1e 0%, #5c2e0e 100%);
+    color: var(--sdv-text-cream) !important;
+    border-color: #d68b52 #311705 #261103 #d68b52;
+    box-shadow: 0 4px 0 #1a0b02;
+}
+
+.sdv-btn-crimson {
+    background: linear-gradient(180deg, #e50914 0%, #9e040c 100%);
+    color: #ffffff !important;
+    border-color: #ff757c #4d0004 #380003 #ff757c;
+    box-shadow: 0 4px 0 #260002;
+}
+
+.sdv-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.sdv-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #000;
+}
+
+/* BADGE I CHIPY */
+.sdv-badge {
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    padding: 2px 10px;
+    border: 2px solid;
+    display: inline-block;
+}
+
+.sdv-badge-gold {
+    background: rgba(245, 197, 24, 0.18);
+    border-color: var(--sdv-gold);
+    color: var(--sdv-gold-bright);
+}
+
+.sdv-badge-crimson {
+    background: rgba(229, 9, 20, 0.24);
+    border-color: #ff5c64;
+    color: #ffb3b7;
+}
+
+.sdv-badge-emerald {
+    background: rgba(46, 196, 182, 0.18);
+    border-color: var(--sdv-emerald);
+    color: #9bf6ff;
+}
+
+.sdv-date-ribbon {
+    background: var(--sdv-panel-inset);
+    border: 2px solid var(--sdv-wood-mid);
+    padding: 4px 12px;
+    font-family: 'VT323', monospace;
+    font-size: 1.15rem;
+}
+
+.sdv-stat-chip {
+    background: var(--sdv-panel-inset);
+    border: 2px solid var(--sdv-wood-mid);
+    padding: 6px 14px;
+    font-size: 0.95rem;
+}
+
+.sdv-mini-tag {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--sdv-wood-mid);
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    color: var(--sdv-text-cream);
+}
+
+.sdv-ticket-booth {
+    background: rgba(19, 16, 29, 0.85);
+    border: 3px dashed var(--sdv-gold);
+}
+
+.sdv-user-pill {
+    background: var(--sdv-panel-inset);
+    border: 2px solid var(--sdv-wood-mid);
+    padding: 4px 10px;
+}
+
+/* FORMULARZE I INPUTY */
+.sdv-input {
+    background-color: #110d19 !important;
+    border: 3px solid var(--sdv-wood-mid) !important;
+    color: var(--sdv-text-cream) !important;
+    border-radius: 0 !important;
+    padding: 10px 12px;
+}
+
+.sdv-input:focus {
+    border-color: var(--sdv-gold) !important;
+    box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.25) !important;
+}
+
+.sdv-input::placeholder {
+    color: #7c7291 !important;
+}
+
+.sdv-auth-crest,
+.sdv-profile-avatar {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.3rem;
+    background: var(--sdv-panel-inset);
+    border: 3px solid var(--sdv-gold);
+    box-shadow: 0 4px 0 #000;
+}
+
+.sdv-validation-box {
+    background: rgba(229, 9, 20, 0.18);
+    border: 2px solid #ff5c64;
+    color: #ffd0d3;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+}
+
+.sdv-validation-box ul {
+    margin-bottom: 0;
+    padding-left: 18px;
+}
+
+/* ALERTY TEMPDATA */
+.sdv-alert {
+    border-radius: 0;
+    border-width: 3px;
+    color: var(--sdv-text-cream);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.5);
+}
+
+.sdv-alert-success {
+    background: #132a23;
+    border-color: var(--sdv-emerald);
+}
+
+.sdv-alert-danger {
+    background: #331219;
+    border-color: var(--sdv-crimson);
+}
+
+/* STOPKA */
+.sdv-footer {
+    background: rgba(14, 11, 22, 0.95);
+    border-top: 4px solid var(--sdv-wood-mid);
+}

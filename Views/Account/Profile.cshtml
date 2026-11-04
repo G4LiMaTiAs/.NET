@@ -1,0 +1,110 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profil Gracza";
+}
+
+<div class="mb-4">
+    <span class="pixel-font text-warning fs-5">KARTA MIESZKAŃCA DOLINY Filmdle</span>
+    <h1 class="pixel-font display-5 text-light sdv-text-shadow m-0">Profil Użytkownika: @Model.CurrentUsername</h1>
+</div>
+
+<div class="row g-4">
+    <!-- KARTA DANYCH KONTA -->
+    <div class="col-lg-4">
+        <div class="sdv-panel p-4 h-100">
+            <div class="text-center pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+                <div class="sdv-profile-avatar mx-auto mb-3">🌟</div>
+                <h2 class="pixel-font fs-2 text-warning mb-1">@Model.CurrentUsername</h2>
+                <span class="sdv-badge @(Model.Role == "Admin" ? "sdv-badge-crimson" : "sdv-badge-gold")">
+                    Rola: @Model.Role
+                </span>
+            </div>
+
+            <div class="sdv-wood-inset p-3 mb-3">
+                <div class="mb-2">
+                    <span class="pixel-font text-warning d-block">📧 ADRES E-MAIL:</span>
+                    <span class="text-light">@Model.Email</span>
+                </div>
+                <div class="mb-2">
+                    <span class="pixel-font text-warning d-block">🗓️ DATA REJESTRACJI:</span>
+                    <span class="text-light">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm") UTC</span>
+                </div>
+                <div>
+                    <span class="pixel-font text-warning d-block">🏆 STATYSTYKI GIER:</span>
+                    <span class="text-light">Rozegrane: <strong>@Model.TotalGamesPlayed</strong> • Punkty: <strong>@Model.TotalScore</strong></span>
+                </div>
+            </div>
+
+            <p class="small text-secondary mb-0">
+                Twoja tożsamość jest uwierzytelniana za pomocą bezpiecznego ciasteczka <code>ClaimsIdentity</code>.
+            </p>
+        </div>
+    </div>
+
+    <!-- FORMULARZE EDYCJI PROFILU I HASŁA -->
+    <div class="col-lg-8">
+        <div class="d-flex flex-column gap-4">
+
+            <!-- FORMULARZ 1: ZMIANA NAZWY UŻYTKOWNIKA -->
+            <div class="sdv-panel p-4">
+                <h3 class="pixel-font fs-3 text-warning mb-3">✏️ Zmiana Nazwy Użytkownika (Nicku)</h3>
+
+                <form asp-controller="Account" asp-action="Profile" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="formType" value="UpdateUsername" />
+
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-8">
+                            <label asp-for="NewUsername" class="form-label pixel-font fs-5 text-warning"></label>
+                            <input asp-for="NewUsername" class="form-control sdv-input" />
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="sdv-btn sdv-btn-gold w-100">
+                                💾 Zapisz nowy nick
+                            </button>
+                        </div>
+                    </div>
+                    <span asp-validation-for="NewUsername" class="text-danger small d-block mt-2"></span>
+                </form>
+            </div>
+
+            <!-- FORMULARZ 2: ZMIANA HASŁA -->
+            <div class="sdv-panel p-4">
+                <h3 class="pixel-font fs-3 text-warning mb-3">🔒 Zmiana Hasła Bezpieczeństwa</h3>
+
+                <form asp-controller="Account" asp-action="Profile" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="formType" value="ChangePassword" />
+
+                    <div class="mb-3">
+                        <label asp-for="OldPassword" class="form-label pixel-font fs-5 text-warning"></label>
+                        <input asp-for="OldPassword" class="form-control sdv-input" placeholder="Wpisz dotychczasowe hasło" />
+                        <span asp-validation-for="OldPassword" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="NewPassword" class="form-label pixel-font fs-5 text-warning"></label>
+                            <input asp-for="NewPassword" class="form-control sdv-input" placeholder="Nowe hasło (min. 6 znaków, A-z, 0-9)" />
+                            <span asp-validation-for="NewPassword" class="text-danger small d-block mt-1"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmNewPassword" class="form-label pixel-font fs-5 text-warning"></label>
+                            <input asp-for="ConfirmNewPassword" class="form-control sdv-input" placeholder="Powtórz nowe hasło" />
+                            <span asp-validation-for="ConfirmNewPassword" class="text-danger small d-block mt-1"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="sdv-btn sdv-btn-crimson">
+                        🛡️ Zmień hasło
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,64 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Rejestracja";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="sdv-panel p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="sdv-auth-crest mb-2">📜</div>
+                <h1 class="pixel-font display-5 text-warning mb-1 sdv-text-shadow">Nowa Karta Kinomana</h1>
+                <p class="text-light opacity-75 small mb-0">
+                    Dołącz do społeczności Filmdle i rywalizuj w codziennych zagadkach
+                </p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="sdv-validation-box mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label pixel-font fs-5 text-warning"></label>
+                    <input asp-for="Username" class="form-control sdv-input" placeholder="Twój unikalny nick (np. KinoMaster)" />
+                    <span asp-validation-for="Username" class="text-danger small d-block mt-1"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label pixel-font fs-5 text-warning"></label>
+                    <input asp-for="Email" class="form-control sdv-input" placeholder="twoj@email.pl" />
+                    <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <label asp-for="Password" class="form-label pixel-font fs-5 text-warning"></label>
+                        <input asp-for="Password" class="form-control sdv-input" placeholder="Min. 6 znaków, A-z, 0-9" />
+                        <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="ConfirmPassword" class="form-label pixel-font fs-5 text-warning"></label>
+                        <input asp-for="ConfirmPassword" class="form-control sdv-input" placeholder="Powtórz hasło" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small d-block mt-1"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="sdv-btn sdv-btn-gold w-100">
+                    ✨ Utwórz konto gracza
+                </button>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <span class="text-secondary small">Posiadasz już konto?</span>
+                <a asp-controller="Account" asp-action="Login" class="text-warning fw-bold text-decoration-none ms-1">
+                    Przejdź do logowania
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

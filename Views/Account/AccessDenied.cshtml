@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Brak dostępu";
+}
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-7 text-center">
+        <div class="sdv-panel p-5">
+            <div class="display-3 mb-3">🚫</div>
+            <h1 class="pixel-font display-5 text-warning mb-2">Strefa Zamknięta!</h1>
+            <p class="text-light mb-4">
+                Tylko Burmistrz Kina (rola <strong>Admin</strong>) posiada klucz do tego pomieszczenia projekcyjnego.
+            </p>
+            <a asp-controller="Home" asp-action="Index" class="sdv-btn sdv-btn-gold">
+                🏠 Wróć na Ekran Główny
+            </a>
+        </div>
+    </div>
+</div>

@@ -18,4 +18,6 @@ public class GameHistory
     public DateTime PlayedAt { get; set; } = DateTime.UtcNow;
 
     public bool IsDaily { get; set; }
+
+    public DateOnly? PuzzleDate { get; set; } // dzień zagadki (dzisiejsza / wczorajsza)
 }

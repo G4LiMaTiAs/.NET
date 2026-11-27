@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Filmdle.Data;
+using Filmdle.Models;
 using Filmdle.Services;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +17,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Rejestracja serwisu autoryzacji
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddScoped<DailyService>();
+builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken"); // token z JS (core.js)
 
 // Konfiguracja logowania (Cookie Auth)
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

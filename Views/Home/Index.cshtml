@@ -59,20 +59,22 @@
             <span class="pixel-font text-warning fs-5">TABLICA OGŁOSZEŃ PRZY KINIE</span>
             <h2 class="pixel-font display-6 text-light m-0 sdv-text-shadow">Codzienne Minigierki Filmowe</h2>
         </div>
-        <span class="sdv-badge sdv-badge-gold">3 WYZWANIA GOTOWE DO GRY</span>
+        <div class="d-flex gap-2">
+            <button type="button" class="sdv-btn sdv-btn-sm sdv-btn-gold" data-day="today">Dzisiejsze</button>
+            <button type="button" class="sdv-btn sdv-btn-sm sdv-btn-wood" data-day="yesterday">Wczorajsze</button>
+        </div>
     </div>
 
     <div class="row g-4">
         @foreach (var game in Model.Minigames)
         {
             <div class="col-md-4">
-                <div class="sdv-panel sdv-game-card @game.AccentClass h-100 d-flex flex-column justify-content-between p-4">
+                <div class="sdv-panel sdv-game-card @game.AccentClass h-100 d-flex flex-column justify-content-between p-4"
+                     data-game="@game.Code" data-url="@game.Url" data-done="@(game.CompletedToday ? "true" : "false")">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-3">
                             <div class="sdv-game-icon">@game.IconHtml</div>
-                            <span class="sdv-badge sdv-badge-emerald">
-                                ✔ @game.BadgeText
-                            </span>
+                            <span class="sdv-badge sdv-badge-emerald">✔ Dostępne</span>
                         </div>
 
                         <h3 class="pixel-font fs-2 text-warning mb-1">@game.Title</h3>
@@ -83,13 +85,7 @@
                     </div>
 
                     <div class="pt-3 border-top border-secondary border-opacity-25">
-                        <button type="button"
-                                class="sdv-btn sdv-btn-gold w-100"
-                                data-bs-toggle="modal"
-                                data-bs-target="#dailyGameModal"
-                                data-game-title="@game.Title">
-                            🎮 Zagraj w Daily
-                        </button>
+                        <a href="@game.Url" class="sdv-btn sdv-btn-gold w-100">🎮 Zagraj w Daily</a>
                     </div>
                 </div>
             </div>
@@ -155,29 +151,6 @@
     </div>
 </section>
 
-<!-- MODAL: ZAŚLEPKA MINIGIEREK DAILY (ETAP 2/3) -->
-<div class="modal fade" id="dailyGameModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content sdv-panel p-3">
-            <div class="modal-header border-secondary border-opacity-25">
-                <h5 class="modal-title pixel-font fs-3 text-warning" id="dailyGameModalTitle">🎬 Wyzwanie Daily</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body text-light">
-                <p class="mb-2">
-                    Wybrano tryb: <strong class="text-warning" id="selectedGameName">Filmdle</strong>.
-                </p>
-                <p class="mb-0 small opacity-90">
-                    Szkielet bazy danych, encje filmów, aktorów i cytatów oraz autoryzacja są już w pełni spięte (Etap 1). Silnik rozgrywki Daily zostanie odblokowany w kolejnym etapie harmonogramu!
-                </p>
-            </div>
-            <div class="modal-footer border-secondary border-opacity-25">
-                <button type="button" class="sdv-btn sdv-btn-gold sdv-btn-sm" data-bs-dismiss="modal">Zrozumiano!</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- MODAL: ZAŚLEPKA ARENY 1V1 (ETAP 4) -->
 <div class="modal fade" id="duelStageModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -201,14 +174,21 @@
 
 @section Scripts {
     <script>
-        const dailyModal = document.getElementById('dailyGameModal');
-        if (dailyModal) {
-            dailyModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
-                const title = button.getAttribute('data-game-title') || 'Minigierka';
-                document.getElementById('selectedGameName').textContent = title;
+        // Statusy kafelków + przełącznik Dzisiejsze/Wczorajsze
+        const dateKeys = { today: '@Model.TodayKey', yesterday: '@Model.YesterdayKey' };
+        function showDay(day) {
+            document.querySelectorAll('[data-game]').forEach(card => {
+                const s = Core.get(dateKeys[day], card.dataset.game) || {};
+                const done = s.finished || (day === 'today' && card.dataset.done === 'true');
+                const badge = card.querySelector('.sdv-badge');
+                badge.textContent = !done ? '✔ Dostępne' : s.won === false ? '💀 Nieodgadnięte' : '🏆 Ukończone';
+                badge.className = 'sdv-badge ' + (!done ? 'sdv-badge-emerald' : s.won === false ? 'sdv-badge-crimson' : 'sdv-badge-gold');
+                card.querySelector('a').href = card.dataset.url + '?day=' + day;
             });
+            document.querySelectorAll('[data-day]').forEach(b => b.className = 'sdv-btn sdv-btn-sm ' + (b.dataset.day === day ? 'sdv-btn-gold' : 'sdv-btn-wood'));
         }
+        document.querySelectorAll('[data-day]').forEach(b => b.onclick = () => showDay(b.dataset.day));
+        showDay('today');
 
         const duelModalEl = document.getElementById('duelStageModal');
         if (duelModalEl) {

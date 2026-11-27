@@ -56,11 +56,11 @@ public class DailyService(AppDbContext db)
         return !won ? 0 : max == 1 ? 100 : Math.Max(10, 100 - (Math.Clamp(attempts, 1, max) - 1) * 90 / (max - 1));
     }
 
-    // Zwraca null, gdy wynik tej zagadki jest już zapisany
-    public async Task<int?> SaveAsync(int userId, string game, DateOnly date, bool won, int attempts)
+    // Zapisuje wynik i zwraca punkty; jeśli ta zagadka była już zapisana – zwraca wcześniejsze punkty
+    public async Task<int> SaveAsync(int userId, string game, DateOnly date, bool won, int attempts)
     {
-        if (await db.GameHistories.AnyAsync(g => g.UserId == userId && g.GameType == game && g.PuzzleDate == date))
-            return null;
+        var saved = await db.GameHistories.FirstOrDefaultAsync(g => g.UserId == userId && g.GameType == game && g.PuzzleDate == date);
+        if (saved != null) return saved.Score;
 
         int score = Score(game, won, attempts);
         db.GameHistories.Add(new GameHistory { UserId = userId, GameType = game, Score = score, PuzzleDate = date, IsDaily = date == Today });

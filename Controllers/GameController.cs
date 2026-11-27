@@ -17,6 +17,8 @@ public abstract class GameController(DailyService daily) : Controller
     {
         if (Daily.ResolveDay(day) is not DateOnly date) return RedirectToAction("Index", new { day = "today" });
 
+        ViewData["Title"] = title;
+
         return View(new GamePageViewModel
         {
             GameType = game,

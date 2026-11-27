@@ -370,3 +370,10 @@ main {
     background: rgba(14, 11, 22, 0.95);
     border-top: 4px solid var(--sdv-wood-mid);
 }
+/* ===== Minigry ===== */
+.st-correct { background-color: #2e7d32 !important; color: #fff !important; }
+.st-partial { background-color: #c9a227 !important; color: #1d192b !important; }
+.st-wrong { background-color: #3a3550 !important; color: var(--sdv-text-cream) !important; }
+.st-bad { background-color: var(--sdv-crimson) !important; color: #fff !important; }
+.game-result.win { border-color: var(--sdv-gold); }
+.game-result.lose { border-color: var(--sdv-crimson); }

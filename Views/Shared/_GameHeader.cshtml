@@ -1,0 +1,24 @@
+@model GamePageViewModel
+@{ ViewData["Title"] = Model.Title; }
+
+<div id="gameRoot" data-game-type="@Model.GameType" data-day="@Model.Day" data-date-key="@Model.DateKey" data-max-attempts="@Model.MaxAttempts"></div>
+
+<section class="sdv-panel p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        <a href="/" class="small text-info">← Tablica Daily</a>
+        <h1 class="pixel-font display-5 text-warning m-0">@Model.Icon @Model.Title</h1>
+        @if (Model.Completed)
+        {
+            <div class="small text-success">Wynik tej zagadki jest już zapisany na Twoim koncie.</div>
+        }
+        else if (!Model.IsAuthenticated)
+        {
+            <div class="small text-secondary">Grasz jako gość – wynik zostanie tylko w tej przeglądarce.</div>
+        }
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <a href="?day=today" class="sdv-btn sdv-btn-sm @(Model.Day == "today" ? "sdv-btn-gold" : "sdv-btn-wood")">Dzisiaj</a>
+        <a href="?day=yesterday" class="sdv-btn sdv-btn-sm @(Model.Day == "yesterday" ? "sdv-btn-gold" : "sdv-btn-wood")">Wczoraj</a>
+        <span class="sdv-stat-chip">PRÓBY: <b id="attempts">0 / @Model.MaxAttempts</b></span>
+    </div>
+</section>

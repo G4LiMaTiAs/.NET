@@ -1,0 +1,85 @@
+@model GamePageViewModel
+@* Osoba 5 – Filmdle (frontend) *@
+<partial name="_GameHeader" />
+
+<section class="sdv-panel p-4 mb-4">
+    <form id="form" class="input-group mb-2" style="max-width: 560px">
+        <input id="input" list="movies" class="form-control sdv-input" placeholder="Wpisz tytuł filmu..." autocomplete="off" />
+        <button class="sdv-btn sdv-btn-gold">🎯 Zgaduję</button>
+    </form>
+    <datalist id="movies"></datalist>
+    <div id="error" class="small text-danger mb-2"></div>
+
+    <div class="table-responsive">
+        <table class="table filmdle-table">
+            <thead>
+                <tr><th>Film</th><th>Rok</th><th>Gatunek</th><th>Kraj</th><th>Studio</th><th>Reżyser</th><th>Główna rola</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+    </div>
+</section>
+
+<div id="result" class="d-none mb-4"></div>
+
+<style>
+    .filmdle-table { --bs-table-bg: transparent; border-collapse: separate; border-spacing: 4px; }
+    .filmdle-table th { color: var(--sdv-gold); border: 0; }
+    .filmdle-table td { text-align: center; font-weight: 700; border: 0; }
+</style>
+
+@section Scripts {
+<script>
+    const $ = id => document.getElementById(id);
+    const ctx = Core.ctx();
+    const state = Core.load(ctx) || { guesses: [] };
+    let movies = [];
+
+    function addRow(g) {
+        $('rows').insertAdjacentHTML('beforeend',
+            `<tr><td class="${g.correct ? 'st-correct' : 'st-wrong'}">${Core.esc(g.title)}</td>` +
+            g.cells.map(c => `<td class="st-${c.status}">${Core.esc(c.value)} ${c.arrow}</td>`).join('') + '</tr>');
+    }
+
+    function update() {
+        Core.attempts(state.guesses.length, ctx.maxAttempts);
+        if (state.finished) {
+            $('form')?.remove();
+            Core.showResult(ctx, state, state.answer);
+        }
+    }
+
+    $('form').onsubmit = async e => {
+        e.preventDefault();
+        const movie = movies.find(m => m.title.toLowerCase() === $('input').value.trim().toLowerCase());
+        if (!movie || state.guesses.some(g => g.title === movie.title)) {
+            $('error').textContent = 'Wybierz z listy film, którego jeszcze nie było.';
+            return;
+        }
+        $('error').textContent = '';
+
+        try {
+            const g = await Core.api('/Filmdle/Guess', { day: ctx.day, movieId: movie.id, attempt: state.guesses.length + 1 });
+            state.guesses.push(g);
+            addRow(g);
+            $('input').value = '';
+            if (g.finished) {
+                state.answer = g.answer;
+                await Core.finish(ctx, state, g.correct, state.guesses.length);
+            } else {
+                Core.save(ctx, state);
+            }
+            update();
+        } catch (err) {
+            $('error').textContent = err.message;
+        }
+    };
+
+    state.guesses.forEach(addRow);
+    update();
+    Core.api('/Filmdle/Movies').then(list => {
+        movies = list;
+        $('movies').innerHTML = list.map(m => `<option value="${Core.esc(m.title)}">${m.year}</option>`).join('');
+    });
+</script>
+}

@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Filmdle.Controllers;
 
-// Osoba 2 – Filmdle (backend)
 public class FilmdleController(DailyService daily, AppDbContext db) : GameController(daily)
 {
     public Task<IActionResult> Index(string? day) => GamePage(GameTypes.Filmdle, "Filmdle", "🎬", day);

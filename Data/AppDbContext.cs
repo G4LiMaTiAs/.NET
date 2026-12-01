@@ -130,7 +130,7 @@ public class AppDbContext : DbContext
                 Logline = "Losy dwóch płatnych morderców z Los Angeles, boksera, żony gangstera oraz pary rabusiów splatają się w czterech opowieściach o przemocy i odkupieniu.",
                 CreatedAt = seedDate
             },
-            // --- Osoba 1: nowe filmy ---
+            // Dodatkowe filmy
             new Movie { Id = 4, Title = "The Shawshank Redemption", Year = 1994, Genre = "Drama", Country = "USA", Studio = "Columbia Pictures", Director = "Frank Darabont", LeadingActor = "Tim Robbins", Logline = "Bankier skazany za zabójstwo, którego nie popełnił, przez lata zachowuje nadzieję w więzieniu Shawshank.", CreatedAt = seedDate },
             new Movie { Id = 5, Title = "The Dark Knight", Year = 2008, Genre = "Action / Crime", Country = "USA / UK", Studio = "Warner Bros.", Director = "Christopher Nolan", LeadingActor = "Christian Bale", Logline = "Batman staje do walki z anarchistycznym przestępcą, który pogrąża Gotham w chaosie.", CreatedAt = seedDate },
             new Movie { Id = 6, Title = "Forrest Gump", Year = 1994, Genre = "Drama / Romance", Country = "USA", Studio = "Paramount Pictures", Director = "Robert Zemeckis", LeadingActor = "Tom Hanks", Logline = "Prostoduszny mężczyzna z Alabamy mimowolnie uczestniczy w najważniejszych wydarzeniach historii USA.", CreatedAt = seedDate },
@@ -153,7 +153,7 @@ public class AppDbContext : DbContext
             new Actor { Id = 4, FullName = "Al Pacino", Stage1ImageHash = "pacino_px_16", Stage2ImageHash = "pacino_px_64", FullImageHash = "pacino_full" },
             new Actor { Id = 5, FullName = "John Travolta", Stage1ImageHash = "travolta_px_16", Stage2ImageHash = "travolta_px_64", FullImageHash = "travolta_full" },
             new Actor { Id = 6, FullName = "Samuel L. Jackson", Stage1ImageHash = "slj_px_16", Stage2ImageHash = "slj_px_64", FullImageHash = "slj_full" },
-            // --- Osoba 1: nowi aktorzy ---
+            // Dodatkowi aktorzy
             new Actor { Id = 7, FullName = "Tim Robbins", Stage1ImageHash = "robbins_px_16", Stage2ImageHash = "robbins_px_64", FullImageHash = "robbins_full" },
             new Actor { Id = 8, FullName = "Morgan Freeman", Stage1ImageHash = "freeman_px_16", Stage2ImageHash = "freeman_px_64", FullImageHash = "freeman_full" },
             new Actor { Id = 9, FullName = "Christian Bale", Stage1ImageHash = "bale_px_16", Stage2ImageHash = "bale_px_64", FullImageHash = "bale_full" },
@@ -184,7 +184,7 @@ public class AppDbContext : DbContext
             new MovieActor { MovieId = 2, ActorId = 4, CharacterName = "Michael Corleone" },
             new MovieActor { MovieId = 3, ActorId = 5, CharacterName = "Vincent Vega" },
             new MovieActor { MovieId = 3, ActorId = 6, CharacterName = "Jules Winnfield" },
-            // --- Osoba 1: obsada nowych filmów ---
+            // Obsada dodatkowych filmów
             new MovieActor { MovieId = 4, ActorId = 7, CharacterName = "Andy Dufresne" },
             new MovieActor { MovieId = 4, ActorId = 8, CharacterName = "Ellis 'Red' Redding" },
             new MovieActor { MovieId = 5, ActorId = 9, CharacterName = "Bruce Wayne" },
@@ -241,7 +241,7 @@ public class AppDbContext : DbContext
                 Distractor2 = "Marsellus Wallace",
                 Distractor3 = "Butch Coolidge"
             },
-            // --- Osoba 1: nowe cytaty ---
+            // Dodatkowe cytaty
             new Quote { Id = 4, MovieId = 4, QuoteText = "Hope is a good thing, maybe the best of things, and no good thing ever dies.", CorrectCharacter = "Andy Dufresne", Distractor1 = "Ellis 'Red' Redding", Distractor2 = "Warden Norton", Distractor3 = "Brooks Hatlen" },
             new Quote { Id = 5, MovieId = 5, QuoteText = "Why so serious?", CorrectCharacter = "Joker", Distractor1 = "Harvey Dent", Distractor2 = "Bruce Wayne", Distractor3 = "Alfred Pennyworth" },
             new Quote { Id = 6, MovieId = 6, QuoteText = "Life was like a box of chocolates. You never know what you're gonna get.", CorrectCharacter = "Forrest Gump", Distractor1 = "Lieutenant Dan", Distractor2 = "Jenny Curran", Distractor3 = "Bubba" },

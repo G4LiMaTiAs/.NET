@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Filmdle.Controllers;
 
-// Osoba 4 – Kto to powiedział?
 public class QuotesController(DailyService daily) : GameController(daily)
 {
     public Task<IActionResult> Index(string? day) => GamePage(GameTypes.Quotes, "Kto to powiedział?", "💬", day);

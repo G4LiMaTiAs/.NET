@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Filmdle.Controllers;
 
-// Osoba 3 – Zpixelowany Aktor (backend)
 public class PixelActorController(DailyService daily, AppDbContext db, IWebHostEnvironment env) : GameController(daily)
 {
     public Task<IActionResult> Index(string? day) => GamePage(GameTypes.PixelActor, "Zpixelowany Aktor", "🎭", day);

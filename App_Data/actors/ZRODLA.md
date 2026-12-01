@@ -1,4 +1,4 @@
-# Zdjęcia aktorów – Osoba 3
+# Zdjęcia aktorów
 
 Pliki .jpg w tym folderze, twarz mniej więcej na środku zdjęcia. Brak pliku = obrazek zastępczy.
 Tylko zdjęcia z licencją (np. Wikimedia Commons) – źródło dopisz w tabeli.

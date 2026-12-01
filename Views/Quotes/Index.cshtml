@@ -1,3 +1,51 @@
 @model GamePageViewModel
+@* Osoba 4 – Kto to powiedział? (frontend) *@
 <partial name="_GameHeader" />
-<p class="text-light">🚧 Gra w budowie.</p>
+
+<section class="sdv-panel p-4 mb-4">
+    <blockquote id="quote" class="fs-3 fst-italic text-warning"></blockquote>
+    <p class="small text-info">🎞️ <span id="movie"></span></p>
+    <div id="options" class="row g-3"></div>
+    <div id="error" class="small text-danger mt-2"></div>
+</section>
+
+<div id="result" class="d-none mb-4"></div>
+
+@section Scripts {
+<script>
+    const $ = id => document.getElementById(id);
+    const ctx = Core.ctx();
+    const state = Core.load(ctx) || {};
+
+    // Zielona poprawna odpowiedź, czerwona błędnie wybrana
+    function showAnswer() {
+        $('options').querySelectorAll('button').forEach(b => {
+            b.disabled = true;
+            if (b.textContent === state.answer) b.classList.add('st-correct');
+            else if (b.textContent === state.chosen) b.classList.add('st-bad');
+        });
+        Core.attempts(1, ctx.maxAttempts);
+        Core.showResult(ctx, state, state.answer);
+    }
+
+    async function choose(button) {
+        try {
+            const r = await Core.api('/Quotes/Guess', { day: ctx.day, answer: button.textContent });
+            Object.assign(state, { chosen: button.textContent, answer: r.answer });
+            await Core.finish(ctx, state, r.correct, 1);
+            showAnswer();
+        } catch (err) {
+            $('error').textContent = err.message;
+        }
+    }
+
+    Core.api('/Quotes/Puzzle?day=' + ctx.day).then(p => {
+        $('quote').textContent = `„${p.text}”`;
+        $('movie').textContent = p.movie;
+        $('options').innerHTML = p.options
+            .map(o => `<div class="col-sm-6"><button class="sdv-btn sdv-btn-wood w-100 py-3">${Core.esc(o)}</button></div>`).join('');
+        $('options').querySelectorAll('button').forEach(b => b.onclick = () => choose(b));
+        if (state.finished) showAnswer();
+    }).catch(err => $('error').textContent = err.message);
+</script>
+}

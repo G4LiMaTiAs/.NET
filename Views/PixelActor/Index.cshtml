@@ -1,3 +1,97 @@
 @model GamePageViewModel
+@* Osoba 6 – Zpixelowany Aktor (frontend) *@
 <partial name="_GameHeader" />
-<p class="text-light">🚧 Gra w budowie.</p>
+
+<section class="sdv-panel p-4 mb-4">
+    <div class="row g-4">
+        <div class="col-md-6 text-center">
+            <canvas id="canvas" width="320" height="400" class="pixel-canvas"></canvas>
+        </div>
+        <div class="col-md-6">
+            <p class="text-light">Kto ukrywa się za pikselami? Każda pomyłka wyostrza zdjęcie.</p>
+            <form id="form" class="input-group mb-2">
+                <input id="input" list="actors" class="form-control sdv-input" placeholder="Imię i nazwisko..." autocomplete="off" />
+                <button class="sdv-btn sdv-btn-gold">🎯 Zgaduję</button>
+            </form>
+            <datalist id="actors"></datalist>
+            <div id="error" class="small text-danger"></div>
+            <ul id="guesses" class="list-unstyled mt-3"></ul>
+        </div>
+    </div>
+</section>
+
+<div id="result" class="d-none mb-4"></div>
+
+<style>
+    .pixel-canvas { width: 100%; max-width: 320px; image-rendering: pixelated; border: 6px solid var(--sdv-wood-mid); }
+</style>
+
+@section Scripts {
+<script>
+    const $ = id => document.getElementById(id);
+    const ctx = Core.ctx();
+    const state = Core.load(ctx) || { guesses: [] };
+    const SIZES = [6, 10, 16, 24, 36, 56]; // szerokość w "pikselach" dla kolejnych prób, po końcu gry pełne zdjęcie
+    const img = new Image();
+    let actors = [];
+
+    // Pikseloza: rysujemy zdjęcie w małym rozmiarze i rozciągamy bez wygładzania
+    function draw() {
+        if (!img.complete || !img.naturalWidth) return;
+        const c = $('canvas'), g = c.getContext('2d');
+        // Kadrowanie środka zdjęcia do proporcji canvasa (zdjęcie może mieć dowolny kształt)
+        const scale = Math.max(c.width / img.naturalWidth, c.height / img.naturalHeight);
+        const sw = c.width / scale, sh = c.height / scale;
+        const sx = (img.naturalWidth - sw) / 2, sy = (img.naturalHeight - sh) / 2;
+        const w = state.finished ? c.width : SIZES[state.guesses.length];
+        const h = Math.round(w * c.height / c.width);
+        g.imageSmoothingEnabled = false;
+        g.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+        g.drawImage(c, 0, 0, w, h, 0, 0, c.width, c.height);
+    }
+
+    function update() {
+        $('guesses').innerHTML = state.guesses
+            .map(x => `<li class="p-2 mb-1 ${x.correct ? 'st-correct' : 'st-wrong'}">${Core.esc(x.name)}</li>`).join('');
+        Core.attempts(state.guesses.length, ctx.maxAttempts);
+        draw();
+        if (state.finished) {
+            $('form')?.remove();
+            Core.showResult(ctx, state, state.answer, (state.movies || []).map(m => `<div class="small">${Core.esc(m)}</div>`).join(''));
+        }
+    }
+
+    $('form').onsubmit = async e => {
+        e.preventDefault();
+        const actor = actors.find(a => a.fullName.toLowerCase() === $('input').value.trim().toLowerCase());
+        if (!actor || state.guesses.some(x => x.name === actor.fullName)) {
+            $('error').textContent = 'Wybierz z listy aktora, którego jeszcze nie było.';
+            return;
+        }
+        $('error').textContent = '';
+
+        try {
+            const r = await Core.api('/PixelActor/Guess', { day: ctx.day, actorId: actor.id, attempt: state.guesses.length + 1 });
+            state.guesses.push({ name: actor.fullName, correct: r.correct });
+            $('input').value = '';
+            if (r.finished) {
+                Object.assign(state, { answer: r.answer, movies: r.movies });
+                await Core.finish(ctx, state, r.correct, state.guesses.length);
+            } else {
+                Core.save(ctx, state);
+            }
+            update();
+        } catch (err) {
+            $('error').textContent = err.message;
+        }
+    };
+
+    img.onload = draw;
+    img.src = '/PixelActor/Image?day=' + ctx.day;
+    update();
+    Core.api('/PixelActor/Actors').then(list => {
+        actors = list;
+        $('actors').innerHTML = list.map(a => `<option value="${Core.esc(a.fullName)}">`).join('');
+    });
+</script>
+}

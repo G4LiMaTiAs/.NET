@@ -11,6 +11,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <meta name="csrf" content="@Xsrf.GetAndStoreTokens(Context).RequestToken" />
+    @* Wyniki w przeglądarce są osobne dla każdego konta i każdej bazy *@
+    <meta name="player" content="@(Filmdle.Services.DailyService.DbStamp)-@(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "guest")" />
 </head>
 <body class="sdv-night-sky">
     <div class="starfield-overlay"></div>

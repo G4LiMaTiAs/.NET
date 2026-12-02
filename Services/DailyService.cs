@@ -14,6 +14,9 @@ public static class GameTypes
 // Zagadka dnia (ta sama dla wszystkich graczy) + zapis wyników
 public class DailyService(AppDbContext db)
 {
+    // Identyfikator bieżącej bazy (ustawiany w Program.cs przy starcie)
+    public static string DbStamp { get; set; } = "0";
+
     static readonly TimeZoneInfo Tz =
         TimeZoneInfo.TryFindSystemTimeZoneById("Europe/Warsaw", out var tz) ? tz : TimeZoneInfo.Local;
 

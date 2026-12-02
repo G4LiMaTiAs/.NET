@@ -1,6 +1,14 @@
 // Wspólne funkcje minigier
 if (!sessionStorage.playerId) sessionStorage.playerId = crypto.randomUUID();
 
+// Usuwanie wyników zapisanych dla poprzednich baz (po resecie bazy)
+try {
+    const stamp = (document.querySelector('meta[name=player]')?.content || '').split('-')[0];
+    Object.keys(localStorage)
+        .filter(k => k.startsWith('filmdle:') && !k.startsWith(`filmdle:${stamp}-`))
+        .forEach(k => localStorage.removeItem(k));
+} catch { }
+
 const Core = {
     // { gameType, day, dateKey, maxAttempts } z nagłówka gry
     ctx() {
@@ -24,10 +32,16 @@ const Core = {
 
     // Stan gry w localStorage (próby + wynik), osobno dla każdej daty i gry
     get(dateKey, game) {
-        try { return JSON.parse(localStorage.getItem(`filmdle:${dateKey}:${game}`)); } catch { return null; }
+        try { return JSON.parse(localStorage.getItem(Core.key(dateKey, game))); } catch { return null; }
     },
     load(ctx) { return Core.get(ctx.dateKey, ctx.gameType); },
-    save(ctx, state) { localStorage.setItem(`filmdle:${ctx.dateKey}:${ctx.gameType}`, JSON.stringify(state)); },
+    save(ctx, state) { localStorage.setItem(Core.key(ctx.dateKey, ctx.gameType), JSON.stringify(state)); },
+
+    // Klucz zależy od konta (lub gościa) i bazy, więc inne konto albo reset bazy zaczyna od zera
+    key(dateKey, game) {
+        const player = document.querySelector('meta[name=player]')?.content || 'guest';
+        return `filmdle:${player}:${dateKey}:${game}`;
+    },
 
     // Wywołać raz na koniec gry: zapis lokalny + na serwer (dla zalogowanych)
     async finish(ctx, state, won, attempts) {

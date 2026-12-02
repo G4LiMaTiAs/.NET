@@ -36,7 +36,18 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    dbContext.Database.EnsureCreated();
+    // Nowa baza dostaje losowy numer – po resecie bazy stare wyniki z przeglądarki przestają obowiązywać
+    if (dbContext.Database.EnsureCreated())
+        dbContext.Database.ExecuteSqlRaw("PRAGMA user_version = " + Random.Shared.Next(1, int.MaxValue));
+
+    var connection = dbContext.Database.GetDbConnection();
+    connection.Open();
+    using (var command = connection.CreateCommand())
+    {
+        command.CommandText = "PRAGMA user_version";
+        DailyService.DbStamp = Convert.ToString(command.ExecuteScalar()) ?? "0";
+    }
+    connection.Close();
 }
 
 if (!app.Environment.IsDevelopment())
